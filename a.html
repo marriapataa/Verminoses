@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="BioAtlas - Painel Epidemiológico sobre parasitoses humanas com informações científicas atualizadas">
+    <meta name="theme-color" content="#0a3d35">
+    <meta name="author" content="BioAtlas">
+
+    <meta name="robots" content="index, follow">
+    <meta name="keywords"
+        content="parasitologia, esquistossomose, teníase, cisticercose, ascaridíase, ancilostomose, epidemiologia">
+    <link rel="canonical" href="https://bioatlas.com.br/painel-epidemiologico">
+
+    <meta property="og:title" content="BioAtlas • Painel Epidemiológico">
+    <meta property="og:description"
+        content="Compêndio técnico sobre o ciclo biológico, sintomatologia e profilaxia das principais parasitoses humanas">
+    <meta property="og:type" content="website">
+
+    <title>BioAtlas • Painel Epidemiológico</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #0D5C4B;
+            --primary-dark: #0a3d35;
+            --primary-light: #1a7a64;
+            --primary-soft: #e1f0ec;
+            --accent: #E66A2C;
+            --accent-soft: #fff0e8;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+            --bg-default: var(--gray-50);
+            --bg-surface: #FFFFFF;
+            --text-primary: var(--gray-900);
+            --text-secondary: var(--gray-600);
+            --border-default: var(--gray-200);
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --radius-2xl: 24px;
+            --transition-base: 0.2s ease;
+            --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-default: #0A0C10;
+            --bg-surface: #13161C;
+            --text-primary: #EDF2F7;
+            --text-secondary: #A0AEC0;
+            --border-default: #2D3748;
+            --primary: #2B8C74;
+            --primary-soft: rgba(43, 140, 116, 0.15);
+            --accent: #F97316;
+            --accent-soft: rgba(249, 115, 22, 0.1);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-default);
+            color: var(--text-primary);
+            line-height: 1.5;
+            transition: background-color var(--transition-smooth), color var(--transition-smooth);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--gray-100);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray-400);
+            border-radius: 4px;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+            z-index: 10000;
+            transition: width 0.15s ease;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border-default);
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            transition: all var(--transition-base);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.04);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #0a3d35 0%, #0D5C4B 40%, #1a7a64 100%);
+            z-index: -2;
+        }
+
+        .hero-bg-particles {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            opacity: 0.15;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatParticle 20s infinite ease-in-out;
+        }
+
+        @keyframes floatParticle {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0.3;
+            }
+
+            50% {
+                transform: translateY(-30px) translateX(20px) scale(1.1);
+                opacity: 0.6;
+            }
+        }
+
+        .hero-organic-shape {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            opacity: 0.08;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Cpath fill='white' d='M400,100 Q550,150 650,300 Q750,450 700,600 Q650,750 500,700 Q350,650 250,750 Q150,850 100,600 Q50,350 200,200 Q350,50 400,100Z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            animation: subtleRotate 30s infinite linear;
+        }
+
+        @keyframes subtleRotate {
+            0% {
+                transform: rotate(0deg) scale(1);
+                opacity: 0.06;
+            }
+
+            50% {
+                transform: rotate(5deg) scale(1.02);
+                opacity: 0.1;
+            }
+
+            100% {
+                transform: rotate(0deg) scale(1);
+                opacity: 0.06;
+            }
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to top, var(--bg-default), transparent);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 780px;
+            padding: 2rem;
+        }
+
+        .hero-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            padding: 1rem;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            animation: pulseGlow 2s infinite;
+        }
+
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 0 0 15px rgba(255, 255, 255, 0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 3.5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #FFFFFF, #E0F7FA);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 520px;
+            margin: 1rem auto 1.5rem;
+            font-weight: 400;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 2rem;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 100px;
+            color: white;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all var(--transition-base);
+            margin-top: 1rem;
+        }
+
+        .hero-cta:hover {
+            background: white;
+            color: var(--primary-dark);
+            border-color: white;
+            transform: translateY(-2px);
+            gap: 1rem;
+        }
+
+        .nav-dock {
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            margin: -30px auto 40px;
+            padding: 0 1rem;
+        }
+
+        .nav-container {
+            display: flex;
+            gap: 0.25rem;
+            padding: 0.5rem;
+            background: var(--bg-surface);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-default);
+            border-radius: 60px;
+            box-shadow: var(--shadow-lg);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-link {
+            padding: 0.625rem 1.375rem;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.875rem;
+            border-radius: 40px;
+            transition: all var(--transition-base);
+            white-space: nowrap;
+        }
+
+        .nav-link i {
+            margin-right: 0.5rem;
+        }
+
+        .nav-link:hover {
+            background: var(--gray-100);
+            color: var(--primary);
+        }
+
+        .nav-link.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        [data-theme="dark"] .nav-link:hover {
+            background: var(--gray-800);
+        }
+
+        .main-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem 4rem;
+        }
+
+        .cards-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .science-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-2xl);
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 2rem;
+            transition: all var(--transition-smooth);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .science-card:hover {
+            box-shadow: var(--shadow-lg);
+            border-color: var(--gray-300);
+        }
+
+        .card-sidebar {
+            border-right: 1px solid var(--border-default);
+            padding-right: 1.75rem;
+        }
+
+        .parasite-image {
+            width: 100%;
+            height: 200px;
+            background: var(--gray-100);
+            border-radius: var(--radius-lg);
+            margin-bottom: 1.25rem;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-default);
+        }
+
+        .parasite-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-smooth);
+        }
+
+        .parasite-image:hover img {
+            transform: scale(1.02);
+        }
+
+        .image-fallback {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-tertiary);
+            font-size: 0.8rem;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .image-fallback i {
+            font-size: 3rem;
+            color: var(--primary);
+        }
+
+        .card-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            background: var(--primary-soft);
+            color: var(--primary);
+            padding: 0.25rem 0.875rem;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+
+        .card-sidebar h2 {
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .card-species {
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .card-metadata {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            font-size: 0.8rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .stat-box {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            background: var(--border-subtle);
+            padding: 0.75rem;
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-main {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-block {
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 1rem;
+        }
+
+        .info-block:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .info-block h4 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .info-block p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .info-list {
+            margin-left: 1.25rem;
+            margin-top: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .info-list li {
+            margin-bottom: 0.375rem;
+        }
+
+        .warning-note,
+        .info-note {
+            padding: 0.875rem 1rem;
+            margin-top: 0.875rem;
+            border-radius: var(--radius-md);
+            font-size: 0.85rem;
+            display: flex;
+            gap: 0.625rem;
+            align-items: flex-start;
+        }
+
+        .warning-note {
+            background: var(--accent-soft);
+            border-left: 3px solid var(--accent);
+        }
+
+        .info-note {
+            background: var(--primary-soft);
+            border-left: 3px solid var(--primary);
+        }
+
+        .sources-section {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-2xl);
+            padding: 3rem;
+            margin-top: 4rem;
+        }
+
+        .sources-section h2 {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .sources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .source-card {
+            background: var(--bg-surface);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            transition: all var(--transition-base);
+            border: 1px solid var(--border-default);
+        }
+
+        .source-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .source-card i {
+            color: var(--primary);
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .source-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .source-card p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .source-card a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .source-card a:hover {
+            gap: 0.75rem;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            border-top: 1px solid var(--border-default);
+            margin-top: 2rem;
+            color: var(--text-tertiary);
+            font-size: 0.85rem;
+        }
+
+        .science-card {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .science-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1024px) {
+            .science-card {
+                grid-template-columns: 300px 1fr;
+                gap: 1.5rem;
+                padding: 1.75rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .science-card {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+                padding: 1.5rem;
+            }
+
+            .card-sidebar {
+                border-right: none;
+                border-bottom: 1px solid var(--border-default);
+                padding-right: 0;
+                padding-bottom: 1.25rem;
+            }
+
+            .parasite-image {
+                height: 180px;
+            }
+
+            .nav-container {
+                border-radius: 20px;
+                padding: 0.5rem;
+                width: 100%;
+            }
+
+            .nav-link {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.7rem;
+            }
+
+            .sources-section {
+                padding: 1.5rem;
+            }
+
+            .hero {
+                min-height: 70vh;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .hero-icon {
+                font-size: 2rem;
+                padding: 0.75rem;
+            }
+
+            .parasite-image {
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="progress-bar" id="progressBar"></div>
+
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+
+    <header class="hero">
+        <div class="hero-bg-particles" id="particles"></div>
+        <div class="hero-organic-shape"></div>
+
+        <div class="hero-content">
+            <div class="hero-icon">
+                <i class="fas fa-microscope"></i>
+            </div>
+            <h1>BioAtlas</h1>
+            <div class="hero-subtitle">
+                Atlas digital sobre parasitoses humanas e epidemiologia
+            </div>
+            <a href="#esquistossomose" class="hero-cta" id="exploreBtn">
+                <i class="fas fa-chart-line"></i> Explorar Conteúdo
+                <i class="fas fa-arrow-down"></i>
+            </a>
+        </div>
+    </header>
+
+    <nav class="nav-dock">
+        <div class="nav-container">
+            <a href="#esquistossomose" class="nav-link" data-nav><i class="fas fa-water"></i> Esquistossomose</a>
+            <a href="#teniase-solium" class="nav-link" data-nav><i class="fas fa-piggy-bank"></i> T. solium</a>
+            <a href="#teniase-saginata" class="nav-link" data-nav><i class="fas fa-cow"></i> T. saginata</a>
+            <a href="#cisticercose" class="nav-link" data-nav><i class="fas fa-brain"></i> Cisticercose</a>
+            <a href="#ascaridiase" class="nav-link" data-nav><i class="fas fa-bug"></i> Ascaridíase</a>
+            <a href="#ancilostomose" class="nav-link" data-nav><i class="fas fa-shoe-prints"></i> Ancilostomose</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="cards-container">
+
+            <!-- Esquistossomose -->
+            <section id="esquistossomose" class="science-card" data-card>
+                <div class="card-sidebar">
+                    <div class="parasite-image">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgUkgYgRAv00ie0gvVKjA_FNWVoMbhFjWI1sZbGfK_uVc4b5iuZ7hfGEbf7lgbHfliof5OnrfK7SgvrFKdukqHj_QeQAmwzRBNsQotndH_nsaAHz1QwlkLtqu-oMS8KHthh51jPnyxsb973/s320/Shistossoma+mansoni.png"
+                            alt="Schistosoma mansoni" loading="lazy"
+                            onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'image-fallback\'><i class=\'fas fa-microscope\'></i><span>Schistosoma mansoni</span></div>'">
+                    </div>
+                    <span class="card-tag"><i class="fas fa-dna"></i> Filo <i>Platyhelminthes</i>• Trematoda</span>
+                    <h2>Esquistossomose</h2>
+                    <div class="card-species"><i>Schistosoma mansoni</i></div>
+                    <div class="card-metadata"><i class="fas fa-exclamation-triangle"></i><span>Doença negligenciada
+                            pela OMS</span></div>
+                    <div class="stat-box"><i class="fas fa-chart-line"></i> Brasil: ~1,5 milhão de pessoas em risco
+                    </div>
+                </div>
+                <div class="card-main">
+                    <div class="info-block">
+                        <h4><i class="fas fa-syringe"></i> Transmissão & Ciclo</h4>
+                        <p>Doença parasitária relacionada ao saneamento precário. O infectado elimina ovos pelas fezes.
+                            Em água, os ovos eclodem e liberam larvas que infectam caramujos <i>Biomphalaria</i>. Após
+                            semanas, as cercárias abandonam o caramujo e penetram na pele humana.</p>
+                        <div class="info-note"><i class="fas fa-info-circle"></i> A transmissão não ocorre por contato
+                            direto com o doente.</div>
+                    </div>
+                    <div class="info-block">
+                        <h4><i class="fas fa-stethoscope"></i> Manifestações Clínicas</h4>
+                        <p><strong>Fase aguda (2-6 semanas):</strong> febre, cefaleia, calafrios, tosse e diarreia.<br>
+                            <strong>Fase crônica:</strong> diarreia alternada, sangue nas fezes,
+                            hepatoesplenomegalia.<br>
+                            <strong>Casos graves:</strong> "barriga d'água" (ascite), hipertensão portal.
+                        </p>
+                    </div>
+                    <div class="info-block">
+                        <h4><i class="fas fa-microscope"></i> Diagnóstico & Tratamento</h4>
+                        <p><strong>Diagnóstico:</strong> Exame parasitológico de fezes (Kato-Katz).<br>
+                            <strong>Tratamento:</strong> Praziquantel em dose única, distribuído pelo Ministério da
+                            Saúde.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="teniase-solium" class="science-card" data-card>
+                <div class="card-sidebar">
+                    <div class="parasite-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWw3E4ltarXN_Z5JAXvIBKYQ1kdc7Bm_XICQ&s"
+                            alt="Taenia solium" loading="lazy"
+                            onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'image-fallback\'><i class=\'fas fa-worm\'></i><span>Taenia solium</span></div>'">
+                    </div>
+                    <span class="card-tag"><i class="fas fa-worm"></i> Filo <i>Platyhelminthes</i>Cestódeo• Teníase</span>
+                    <h2>Teniase</h2>
+                    <div class="card-species"><i>Taenia solium</i> (Tênia do porco)</div>
+                    <div class="card-metadata"><i class="fas fa-exclamation-triangle"></i><span>Mais perigosa - causa
+                            cisticercose</span></div>
+                    <div class="stat-box"><i class="fas fa-chart-line"></i> América Latina, África, Ásia - áreas com
+                        criação de suínos</div>
+                </div>
+                <div class="card-main">
+                    <div class="info-block">
+                        <h4><i class="fas fa-dna"></i> Ciclo Biológico</h4>
+                        <p>Vermes adultos residem no intestino humano por <strong>anos</strong>, atingindo 2 a 8 metros
+                            de comprimento. Produzem até 1.000 proglotes (segmentos), cada uma contendo ~50.000 ovos. A
+                            transmissão ocorre pela ingestão de <strong>carne de porco crua ou mal-cozida</strong>
+                            contendo cisticercos (larvas).</p>
+                        <div class="warning-note"><i class="fas fa-exclamation-triangle"></i> A <i>T. solium</i> é a
+                            mais perigosa, pois seus ovos causam cisticercose humana.</div>
+                    </div>
+                    <div class="info-block">
+                        <h4><i class="fas fa-stethoscope"></i> Manifestações Clínicas</h4>
+                        <p>A maioria dos casos é <strong>assintomática</strong> ou apresenta queixas gastrointestinais
+                            leves como desconforto abdominal, náuseas e flatulência. O sinal mais característico é a
+                            <strong>passagem espontânea de proglotes</strong> nas fezes, que podem ser vistas como
+                            pequenos segmentos brancos e móveis.</p>
+                        <p><strong>Complicações raras:</strong> apendicite, colangite, obstrução intestinal.</p>
+                    </div>
+                    <div class="info-block">
+                        <h4><i class="fas fa-capsules"></i> Diagnóstico & Tratamento</h4>
+                        <p><strong>Diagnóstico:</strong> Exame parasitológico de fezes para identificação de ovos ou
+                            proglotes.<br>
+                            <strong>Tratamento:</strong> Praziquantel (dose única de 5-10 mg/kg) ou Niclosamida.
+                        </p>
+                        <div class="warning-note"><i class="fas fa-exclamation-triangle"></i> Antes de tratar, deve-se
+                            excluir cisticercose associada para evitar reações inflamatórias graves.</div>
+                        <div class="info-note"><i class="fas fa-shield-virus"></i> <strong>Prevenção</strong> Cozinhar carne de porco a
+                            ≥63°C (descansar 3 min). Carne moída ≥71°C. Inspeção sanitária da carne.</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="teniase-saginata" class="science-card" data-card>
+                <div class="card-sidebar">
+                    <div class="parasite-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCT86AgODSQOPVeFMBus7Wn7WEyLHCbTm1uA&s"
+                            alt="Taenia saginata" loading="lazy"
+                            onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'image-fallback\'><i class=\'fas fa-worm\'></i><span>Taenia saginata</span></div>'">
+                    </div>
+                    <span class="card-tag"><i class="fas fa-worm"></i> Filo <i>Platyhelminthes</i>Cestódeo • Teníase</span>
+                    <h2>Teniase</h2>
+                    <div class="card-species"><em>Taenia saginata</em> (Tênia da carne bovina)</div>
+                    <div class="card-metadata"><i class="fas fa-ruler"></i><span>Pode atingir até 25 metros</span></div>
+                    <div class="stat-box"><i class="fas fa-chart-line"></i> África, Oriente Médio, México, América do
+                        Sul, Europa Oriental</div>
+                </div>
+                <div class="card-main">
+                    <div class="info-block">
+                        <h4><i class="fas fa-info-circle"></i> Agente & Transmissão</h4>
+                        <p>O gado bovino é o hospedeiro intermediário. Os seres humanos adquirem a infecção ao ingerir
+                            <strong>cisticercos na carne bovina crua ou malcozida</strong>. As larvas amadurecem no
+                            intestino humano em aproximadamente 2 meses, podendo viver por vários anos.</p>
+                        <div class="info-note"><i class="fas fa-info-circle"></i>Diferente da<i>T. solium</i>, a<i>T. saginata</i><strong>NÃO</strong>causa cisticercose humana.</div>
+                    </div>
+                    <div class="info-block">
+                        <h4><i class="fas fa-stethoscope"></i> Manifestações Clínicas</h4>
+                        <p>Geralmente é <strong>assintomática</strong> ou causa sintomas leves como desconforto
+                            epigástrico, náuseas, flatulência, diarreia ou constipação. O achado mais comum é a
+                            <strong>eliminação de proglotes móveis</strong> nas fezes, que pode causar desconforto
+                            psicológico ao paciente.</p>
+                        <p><strong>Complicações raras:</strong> apendicite aguda, colangite, obstrução intestinal (em
+                            infecções múltiplas).</p>
+                    </div>
+                    <div class="info-block">
+                        <h4><i class="fas fa-microscope"></i> Diagnóstico & Tratamento</h4>
+                        <p><strong>Diagnóstico:</strong> Exame parasitológico de fezes para ovos ou proglotes.
+                            Diferenciação das espécies pelos padrões de ramificação do útero nas proglotes grávidas
+                            (<i>T. saginata</i> tem 15-30 ramificações de cada lado).</p>
+                        <p><strong>Tratamento:</strong> Praziquantel (dose única) ou Niclosamida. A cura é confirmada
+                            por exames de fezes negativos 1-3 meses após o tratamento.</p>
+                        <div class="info-note"><i class="fas fa-shield-virus"></i> <strong>Prevenção:</strong> Cozimento adequado da
+                            carne bovina, inspeção sanitária, evitar consumo de carne crua ou mal-passada.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cisticercose -->
+            <section id="cisticercose" class="science-card" data-card>
+                <div class="card-sidebar">
+                    <div class="parasite-image">
+                        <img src="data:image/jpeg;base64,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"
+                            alt="Cysticercus cellulosae" loading="lazy"
+                            onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'image-fallback\'><i class=\'fas fa-brain\'></i><span>Cysticercus cellulosae</span></div>'">
+                    </div>
+                    <span class="card-tag"><i class="fas fa-biohazard"></i> Filo<i>Platyhelminthes</i>Larvas • Cestódeo</span>
+                    <h2>Cisticercose</h2>
+                    <div class="card-species">Infecção por larvas de <i>Taenia solium</i></div>
+                    <div class="card-metadata"><i class="fas fa-brain"></i><span><strong>Neurocisticercose:</strong> principal causa
+                            evitável de epilepsia</span></div>
+                    <div class="stat-box"><i class="fas fa-chart-line"></i> América Latina: ~400 mil casos sintomáticos
+                    </div>
+                </div>
+                <div class="card-main">
+                    <div class="info-block">
+                        <h4><i class="fas fa-dna"></i> Transmissão & Ciclo</h4>
+                        <p>A cisticercose <strong>NÃO</strong> é adquirida pela ingestão de carne contaminada. Ocorre quando o ser humano
+                            ingere <strong>ovos de <i>Taenia solium</i></strong> presentes em alimentos, água ou solo
+                            contaminados com fezes humanas. Os ovos eclodem no intestino, liberando larvas (oncosferas)
+                            que penetram na parede intestinal e se disseminam pela corrente sanguínea para:</p>
+                        <ul class="info-list">
+                            <li><strong>Sistema nervoso central</strong> (neurocisticercose)</li>
+                            <li><strong>Músculos</strong> (cisticercose muscular)</li>
+                            <li><strong>Olhos</strong> (cisticercose ocular)</li>
+                            <li><strong>Pele e tecido subcutâneo</strong></li>
+                        </ul>
+                        <div class="warning-note"><i class="fas fa-exclamation-triangle"></i> Uma pessoa com teníase por
+                            <i>T. solium</i> pode se autoinfectar.</div>
+                    </div>
+                    <div class="info-block">
+                        <h4><i class="fas fa-stethoscope"></i> Manifestações Clínicas</h4>
+                        <ul class="info-list">
+                            <li><strong>Neurocisticercose:</strong> convulsões/epilepsia (70-90% dos casos), cefaleia
+                                intensa, hipertensão intracraniana, confusão mental, déficits neurológicos focais.</li>
+                            <li><strong>Cisticercose muscular:</strong> geralmente assintomática; nódulos palpáveis,
+                                inflamação localizada.</li>
+                            <li><strong>Cisticercose ocular:</strong> visão turva, descolamento de retina, uveíte,
+                                cegueira.</li>
+                            <li><strong>Cisticercose subcutânea:</strong> nódulos indolores móveis sob a pele.</li>
+                        </ul>
+                    </div>
+                    <div class="info-block">
+                        <h4><i class="fas fa-microscope"></i> Diagnóstico & Tratamento</h4>
+                        <p><strong>Diagnóstico:</strong> Neuroimagem (TC ou RNM), exame de líquor, sorologia (ELISA,
+                            immunoblot), biópsia.</p>
+                        <p><strong>Tratamento:</strong> Albendazol ou Praziquantel + Corticosteroides (para controlar
+                            inflamação) + Anticonvulsivantes. Cirurgia em casos selecionados.</p>
+                        <div class="info-note"><i class="fas fa-shield-virus"></i> <strong>Prevenção:</strong>Saneamento básico, lavagem
+                            de mãos, higienização de alimentos, tratamento de portadores de teníase.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ascaridíase -->
+            <section id="ascaridiase" class="science-card" data-card>
+                <div class="card-sidebar">
+                    <div class="parasite-image">
+                        <img src="data:image/jpeg;base64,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"
+                            alt="Ascaris lumbricoides" loading="lazy"
+                            onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'image-fallback\'><i class=\'fas fa-circle-notch\'></i><span>Ascaris lumbricoides</span></div>'">
+                    </div>
+                    <span class="card-tag"><i class="fas fa-circle-notch"></i> Filo <i>Nematoda</i> • Geohelminto</span>
+                    <h2>Ascaridíase</h2>
+                    <div class="card-species"><i>Ascaris lumbricoides</i></div>
+                    <div class="card-metadata"><i class="fas fa-children"></i><span>Mais comum em crianças</span></div>
+                    <div class="stat-box"><i class="fas fa-chart-line"></i> <strong>Mundo:</strong> ~819 milhões de infectados | 60.000
+                        óbitos/ano</div>
+                </div>
+                <div class="card-main">
+                    <div class="info-block">
+                        <h4><i class="fas fa-dna"></i> Ciclo Biológico</h4>
+                        <p>Ingestão de ovos embrionados em solo, água ou alimentos contaminados. O ciclo inclui: ovos
+                            eclodem no intestino → larvas migram pela corrente sanguínea → fígado → coração → pulmões →
+                            sobem pela árvore respiratória → são deglutidas → amadurecem no intestino (2-3 meses).</p>
+                        <div class="info-note"><i class="fas fa-info-circle"></i> Vermes adultos vivem 1-2 anos; fêmeas
+                            produzem até 200.000 ovos/dia.</div>
+                    </div>
+                    <div class="info-block">
+                        <h4><i class="fas fa-stethoscope"></i> Manifestações Clínicas</h4>
+                        <p><strong>Fase pulmonar (Síndrome de Loeffler):</strong> febre, tosse, dispneia,
+                            eosinofilia.<br>
+                            <strong>Fase intestinal:</strong> dor abdominal, náuseas, desnutrição, déficit de
+                            crescimento.<br>
+                            <strong>Complicações:</strong> obstrução intestinal (crianças), apendicite, colangite,
+                            pancreatite.
+                        </p>
+                        <div class="warning-note"><i class="fas fa-exclamation-triangle"></i> Aproximadamente
+                            2.000-10.000 óbitos/ano, principalmente por obstrução intestinal.</div>
+                    </div>
+                    <div class="info-block">
+                        <h4><i class="fas fa-microscope"></i> Diagnóstico & Tratamento</h4>
+                        <p><strong>Diagnóstico:</strong> Exame parasitológico de fezes (Kato-Katz, Hoffman).<br>
+                            <strong>Tratamento:</strong> Albendazol 400mg dose única ou Mebendazol 500mg dose única.
+                        </p>
+                        <div class="info-note"><i class="fas fa-shield-virus"></i> <strong>Prevenção:</strong> Saneamento básico, lavagem
+                            de mãos, higienização de alimentos.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ancilostomose -->
+            <section id="ancilostomose" class="science-card" data-card>
+                <div class="card-sidebar">
+                    <div class="parasite-image">
+                        <img src="data:image/jpeg;base64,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"
+                            alt="Ancylostoma duodenale" loading="lazy"
+                            onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'image-fallback\'><i class=\'fas fa-circle-notch\'></i><span>Ancylostoma duodenale</span></div>'">
+                    </div>
+                    <span class="card-tag"><i class="fas fa-circle-notch"></i> Filo <i>Nematoda</i>• Geohelminto</span>
+                    <h2>Ancilostomose</h2>
+                    <div class="card-species"><i>Ancylostoma duodenale</i> ou <i>Necator americanus</i></div>
+                    <div class="card-metadata"><i class="fas fa-tint"></i><span>Principal causa parasitária de anemia
+                            ferropriva</span></div>
+                    <div class="stat-box"><i class="fas fa-chart-line"></i> <strong>Mundo:</strong> ~406-480 milhões de infectados</div>
+                </div>
+                <div class="card-main">
+                    <div class="info-block">
+                        <h4><i class="fas fa-paw"></i> Transmissão & Ciclo</h4>
+                        <p>Larvas infectantes (L3) em solo úmido <strong>penetram ativamente através da pele</strong>
+                            (andar descalço). Migram pela corrente sanguínea → pulmões → traqueia → intestino, onde
+                            fixam-se à mucosa e desenvolvem-se em adultos.</p>
+                        <div class="warning-note"><i class="fas fa-shoe-prints"></i> <strong>Principal fator de risco:</strong> andar
+                            descalço em áreas sem saneamento.</div>
+                    </div>
+                    <div class="info-block">
+                        <h4><i class="fas fa-stethoscope"></i> Manifestações Clínicas</h4>
+                        <p><strong>Fase cutânea:</strong> "Bicho geográfico" - dermatite pruriginosa.<br>
+                            <strong>Fase crônica:</strong> Anemia ferropriva grave (fadiga, palidez, dispneia), déficit
+                            cognitivo em crianças, hipoproteinemia.
+                        </p>
+                        <div class="info-note"><i class="fas fa-info-circle"></i>Cada<i>N. americanus</i>consome ~0.03 mL de sangue/dia;<i>A. duodenale</i>consome ~0.15-0.26 mL/dia.</div>
+                    </div>
+                    <div class="info-block">
+                        <h4><i class="fas fa-microscope"></i> Diagnóstico & Tratamento</h4>
+                        <p><strong>Diagnóstico:</strong> Exame parasitológico de fezes + hemograma (anemia,
+                            eosinofilia).<br>
+                            <strong>Tratamento:</strong> Albendazol ou Mebendazol + <strong>suplementação de ferro
+                                obrigatória</strong> por 3-6 meses.
+                        </p>
+                        <div class="info-note"><i class="fas fa-shield-virus"></i> <strong>Prevenção:</strong> Uso de calçados,
+                            saneamento básico, tratamento periódico em áreas endêmicas.</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section class="sources-section">
+            <h2><i class="fas fa-database"></i> Referências Científicas Oficiais</h2>
+            <div class="sources-grid">
+                <div class="source-card"><i class="fas fa-hospital"></i>
+                    <h3>Ministério da Saúde</h3>
+                    <p>Esquistossomose, teníase, cisticercose - diagnóstico e prevenção</p><a
+                        href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/e/esquistossomose" target="_blank"
+                        rel="noopener noreferrer">Acessar <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="source-card"><i class="fas fa-book-medical"></i>
+                    <h3>MSD Manuals</h3>
+                    <p>Infecções por Cestódeos, Nematódeos</p><a
+                        href="https://www.msdmanuals.com/pt/profissional/doen%C3%A7as-infecciosas/cest%C3%B3deos-vermes-em-fita/vis%C3%A3o-geral-das-infec%C3%A7%C3%B5es-por-cest%C3%B3deos"
+                        target="_blank" rel="noopener noreferrer">Acessar <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="source-card"><i class="fas fa-heartbeat"></i>
+                    <h3>Hospital Albert Einstein</h3>
+                    <p>Cisticercose, teníase - sintomas</p><a
+                        href="https://www.einstein.br/n/glossario-de-saude/cisticercose" target="_blank"
+                        rel="noopener noreferrer">Acessar <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="source-card"><i class="fas fa-microscope"></i>
+                    <h3>CDC - Parasites</h3>
+                    <p>Informações técnicas sobre geohelmintos</p><a
+                        href="https://www.cdc.gov/parasites/ascariasis/index.html" target="_blank"
+                        rel="noopener noreferrer">Acessar <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p><i class="fas fa-atlas"></i> BioAtlas 2026 • Atlas Digital em Parasitologia</p>
+        <p style="margin-top: 0.5rem;">Fontes: Ministério da Saúde, MSD Manuals, Hospital Albert Einstein, CDC</p>
+    </footer>
+
+    <script>
+        (function () {
+            const progressBar = document.getElementById('progressBar');
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
+            const cards = document.querySelectorAll('[data-card]');
+            const navLinks = document.querySelectorAll('[data-nav]');
+            const exploreBtn = document.getElementById('exploreBtn');
+
+            function createParticles() {
+                const container = document.getElementById('particles');
+                if (!container) return;
+                for (let i = 0; i < 30; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    const size = Math.random() * 8 + 2;
+                    particle.style.width = size + 'px';
+                    particle.style.height = size + 'px';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.top = Math.random() * 100 + '%';
+                    particle.style.animationDelay = Math.random() * 20 + 's';
+                    particle.style.animationDuration = (Math.random() * 20 + 15) + 's';
+                    container.appendChild(particle);
+                }
+            }
+
+            function updateProgressBar() {
+                if (!progressBar) return;
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+                progressBar.style.width = scrolled + '%';
+            }
+
+            function revealCards() {
+                const windowHeight = window.innerHeight;
+                cards.forEach(card => {
+                    if (card.getBoundingClientRect().top < windowHeight - 100) card.classList.add('visible');
+                });
+            }
+
+            function updateActiveNav() {
+                const scrollPos = window.scrollY + 200;
+                let current = '';
+                cards.forEach(card => {
+                    const id = card.getAttribute('id');
+                    if (id && scrollPos >= card.offsetTop) current = id;
+                });
+                navLinks.forEach(link => {
+                    const href = link.getAttribute('href');
+                    if (href && href.substring(1) === current) link.classList.add('active');
+                    else link.classList.remove('active');
+                });
+            }
+
+            function initTheme() {
+                const saved = localStorage.getItem('bioatlas-theme');
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (saved === 'dark' || (!saved && prefersDark)) {
+                    document.body.setAttribute('data-theme', 'dark');
+                    if (themeIcon) themeIcon.className = 'fas fa-sun';
+                } else {
+                    document.body.removeAttribute('data-theme');
+                    if (themeIcon) themeIcon.className = 'fas fa-moon';
+                }
+            }
+
+            function toggleTheme() {
+                const isDark = document.body.getAttribute('data-theme') === 'dark';
+                if (isDark) {
+                    document.body.removeAttribute('data-theme');
+                    localStorage.setItem('bioatlas-theme', 'light');
+                    if (themeIcon) themeIcon.className = 'fas fa-moon';
+                } else {
+                    document.body.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('bioatlas-theme', 'dark');
+                    if (themeIcon) themeIcon.className = 'fas fa-sun';
+                }
+            }
+
+            function initSmoothScroll() {
+                navLinks.forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const target = document.querySelector(link.getAttribute('href'));
+                        if (target) window.scrollTo({ top: target.offsetTop - 90, behavior: 'smooth' });
+                    });
+                });
+                if (exploreBtn) {
+                    exploreBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const target = document.querySelector('#esquistossomose');
+                        if (target) window.scrollTo({ top: target.offsetTop - 90, behavior: 'smooth' });
+                    });
+                }
+            }
+
+            window.addEventListener('scroll', () => { updateProgressBar(); revealCards(); updateActiveNav(); });
+            window.addEventListener('resize', () => { revealCards(); updateActiveNav(); });
+            if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
+
+            createParticles();
+            initTheme();
+            initSmoothScroll();
+            revealCards();
+            updateActiveNav();
+            updateProgressBar();
+            window.addEventListener('load', () => { revealCards(); updateActiveNav(); });
+        })();
+    </script>
+</body>
+
+</html>
